@@ -1,0 +1,70 @@
+//****** Importing java plugin for compilation******//
+
+apply plugin: 'java'
+
+configurations {
+    ajc
+    aspects
+    aspectCompile
+    compile{
+        extendsFrom aspects
+    }
+}
+  
+//********* Defining src dir for java **************//  
+
+sourceSets.main.java.srcDirs=['src']
+
+//*********** Overwrite the normal java compilation with IAJC task ************//
+//*****************************************************************************//
+compileJava {
+    sourceCompatibility="1.8"
+    targetCompatibility="1.8"
+
+    dependsOn configurations.ajc.getTaskDependencyFromProjectDependency(true, "compileJava")
+    doLast{
+        ant.taskdef( resource:"org/aspectj/tools/ant/taskdefs/aspectjTaskdefs.properties", classpath: configurations.ajc.asPath)
+        ant.iajc(source:"1.8", target:"1.8", destDir:sourceSets.main.output.classesDir.absolutePath, maxmem:"512m", fork:"true",
+                aspectPath:configurations.aspects.asPath,
+                sourceRootCopyFilter:"**/.svn/*,**/*.java",classpath:configurations.compile.asPath){
+            sourceroots{
+                sourceSets.main.java.srcDirs.each{
+                    pathelement(location:it.absolutePath)
+                }
+            }
+        }
+    }
+}
+
+//******* Defining tasks inside jar command ************//			
+
+jar{
+clean //Cleaning the built classes and jar
+
+//************** Adding contents to Manifest file **********//
+manifest {
+      attributes(
+         "Gradle-Version" : "Gradle 4.1",
+		 "Created-By" : "1.8.0_91 (Oracle Corporation)",
+		 "Version"	: "$version",  //Passed through Jenkins job
+		 "Name" : "BulkPostingAPI.jar"
+		 
+      )
+   }
+	archiveName 'BulkPostingAPI.jar'
+}
+
+//******** Defining the compile dependencies *********//
+dependencies {
+		ajc fileTree(dir: "$bf20249location"+'/Support-jars', include: 'aspectjtools-1.8.9.jar')
+        compile fileTree(dir: "$bf20249location"+'/Support-jars', include: 'aspectjrt-1.8.9.jar')
+		aspects fileTree(dir: "$bf20249location"+'/Application', include: 'BankFusionServer.jar')
+		compile fileTree(dir: "$bf20249location"+'/Application', include: '*.jar')
+        compile fileTree(dir: "$bf20249location"+'/BFHelper-Jars', include: '*.jar')
+        compile fileTree(dir: "$bf20249location"+'/Support-jars', include: '*.jar')
+        compile fileTree(dir: "$bf20249location"+'/blacklistingjars', include: '*.jar')
+        compile fileTree(dir: "$projects20249location"+'/UniversalBanking/SYMBOLIC/applicationjars', include: '*.jar')
+        compile fileTree(dir: "$projects20249location"+'/CBS/SYMBOLIC/Inventory-applicationjars', include: '*.jar')
+        compile fileTree(dir: "$projects20249location"+'/CBS/SYMBOLIC/BFUB-applicationjars', include: '*.jar')
+        compile fileTree(dir: "$projects20249location"+'/CBS/SYMBOLIC/helperjars', include: '*.jar')
+   }
