@@ -1,5 +1,7 @@
 package com.finastra.api.v1.assetcapture;
 
+import java.util.List;
+
 import javax.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -18,8 +20,8 @@ public interface AssetCaptureAPI {
         value = AssetCaptureAPIConstants.PATH_GET_ASSIGNMENTS,
         produces = { "application/json" }
     )
-    ResponseEntity<GetAssignmentsResponse> getAssignments(
-        // Add request parameters or headers here
+    ResponseEntity<List<Assignments>> getAssignments(
+        @PathVariable("user") String user
     );
 
 
@@ -29,7 +31,7 @@ public interface AssetCaptureAPI {
         value = AssetCaptureAPIConstants.PATH_GET_ASSET_CONFIG,
         produces = { "application/json" }
     )
-    ResponseEntity<GetAssetConfigResponse> getAssetConfig(
+    ResponseEntity<AssetConfiguration> getAssetConfig(
         @PathVariable("configId") String configId
     );
 
@@ -66,7 +68,7 @@ public interface AssetCaptureAPI {
         value = AssetCaptureAPIConstants.PATH_GET_CAPTURE,
         produces = { "application/json" }
     )
-    ResponseEntity<GetCaptureResponse> getCapture(
+    ResponseEntity<AssetCapture> getCapture(
         @PathVariable("captureId") String captureId
     );
 

@@ -2,7 +2,7 @@ package com.finastra.api.v1.assetcapture;
 
 public class AssetCaptureAPIConstants {
 
-        public static final String PATH_GET_ASSIGNMENTS = "/assetcapture/assignments";
+        public static final String PATH_GET_ASSIGNMENTS = "/assetcapture/assignments/{user}";
 
         public static final String PATH_GET_ASSET_CONFIG = "/assetcapture/configs/{configId}";
 
@@ -16,6 +16,6 @@ public class AssetCaptureAPIConstants {
 
         public static final String SERVICE_BEAN_NAME = "AssetCaptureAPIService";
 
-        public static final String APPLICATION_ID = "CustomExtn";
+        public static final String APPLICATION_ID = "CUSTOMEXTN";
 
 }
