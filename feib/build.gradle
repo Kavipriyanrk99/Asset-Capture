@@ -47,11 +47,11 @@ manifest {
          "Gradle-Version" : "Gradle 4.1",
 		 "Created-By" : "1.8.0_91 (Oracle Corporation)",
 		 "Version"	: "$version",  //Passed through Jenkins job
-		 "Name" : "BulkPostingAPI.jar"
+		 "Name" : "AssetCaptureAPI.jar"
 		 
       )
    }
-	archiveName 'BulkPostingAPI.jar'
+	archiveName 'AssetCaptureAPI.jar'
 }
 
 //******** Defining the compile dependencies *********//
